@@ -2,6 +2,7 @@
 #include "clsDate.h"
 #include "clsPerson.h"
 #include "clsString.h"
+#include "clsUtil.h"
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -20,6 +21,7 @@ class clsUser : public clsPerson
     enMode _Mode;
     string _UserName;
     string _Password;
+    string _EncryptedPassword;
     int _Permissions;
 
     bool _MarkedForDelete = false;
@@ -33,7 +35,7 @@ class clsUser : public clsPerson
         vector<string> LoginRegisterDataLine = clsString::Split(Line, Seperator);
         LoginRegisterRecord.DateTime = LoginRegisterDataLine[0];
         LoginRegisterRecord.UserName = LoginRegisterDataLine[1];
-        LoginRegisterRecord.Password = LoginRegisterDataLine[2];
+        LoginRegisterRecord.Password = clsUtil::DecryptText(LoginRegisterDataLine[2]);
         LoginRegisterRecord.Permissions = stoi(LoginRegisterDataLine[3]);
 
         return LoginRegisterRecord;
@@ -44,7 +46,8 @@ class clsUser : public clsPerson
         string LoginRecord = "";
         LoginRecord += clsDate::GetSystemDateTimeString() + Seperator;
         LoginRecord += UserName + Seperator;
-        LoginRecord += Password + Seperator;
+        // here we encypt store the encrypted Password not the real one.
+        LoginRecord += clsUtil::EncryptText(Password) + Seperator;
         LoginRecord += to_string(Permissions);
         return LoginRecord;
     }
@@ -55,7 +58,7 @@ class clsUser : public clsPerson
         vUserData = clsString::Split(Line, Seperator);
 
         return clsUser(enMode::UpdateMode, vUserData[0], vUserData[1], vUserData[2], vUserData[3],
-                       vUserData[4], vUserData[5], stoi(vUserData[6]));
+                       vUserData[4], clsUtil::DecryptText(vUserData[5]), stoi(vUserData[6]));
     }
 
     static string _ConverUserObjectToLine(clsUser User, string Seperator = "#//#")
@@ -66,7 +69,8 @@ class clsUser : public clsPerson
         UserRecord += User.Email + Seperator;
         UserRecord += User.Phone + Seperator;
         UserRecord += User.UserName + Seperator;
-        UserRecord += User.Password + Seperator;
+        // here we encypt store the encrypted Password not the real one.
+        UserRecord += clsUtil::EncryptText(User.Password) + Seperator;
         UserRecord += to_string(User.Permissions);
 
         return UserRecord;
@@ -157,6 +161,11 @@ class clsUser : public clsPerson
     static clsUser _GetEmptyUserObject()
     {
         return clsUser(enMode::EmptyMode, "", "", "", "", "", "", 0);
+    }
+
+    static string EnctyptedPassword(string Password)
+    {
+        return clsUtil::EncryptText(Password);
     }
 
   public:
