@@ -327,7 +327,6 @@ class clsBankClient : public clsPerson
         {
             _AccountBalance -= Amount;
             Save();
-            return true;
         }
     }
 
@@ -343,5 +342,17 @@ class clsBankClient : public clsPerson
         }
 
         return TotalBalances;
+    }
+
+    bool Transfer(float Amount, clsBankClient& DestinationClient)
+    {
+        if (Amount > AccountBalance)
+        {
+            return false;
+        }
+
+        Withdraw(Amount);
+        DestinationClient.Deposit(Amount);
+        return true;
     }
 };
