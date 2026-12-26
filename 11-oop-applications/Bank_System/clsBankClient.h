@@ -1,4 +1,5 @@
 #pragma once
+#include "clsDate.h"
 #include "clsPerson.h"
 #include "clsString.h"
 #include <fstream>
