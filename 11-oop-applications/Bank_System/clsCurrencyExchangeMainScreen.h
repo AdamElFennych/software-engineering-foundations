@@ -3,6 +3,7 @@
 #include "clsFindCurrencyScreen.h"
 #include "clsInputValidate.h"
 #include "clsScreen.h"
+#include "clsUpdateCurrencyRateScreen.h"
 #include <iomanip>
 #include <iostream>
 
@@ -49,7 +50,8 @@ class clsCurrencyExchangeMainScreen : protected clsScreen
 
     static void _ShowUpdateCurrencyRateScreen()
     {
-        cout << "\nUpdate Currency Rate Screen Will Be Here.\n";
+        // cout << "\nUpdate Currency Rate Screen Will Be Here.\n";
+        clsUpdateCurrencyRateScreen::ShowUpdateCurrencyRateScreen();
     }
 
     static void _ShowCurrencyCalculatorScreen()
