@@ -1,5 +1,6 @@
 #pragma once
 #include "clsCurrenciesListScreen.h"
+#include "clsFindCurrencyScreen.h"
 #include "clsInputValidate.h"
 #include "clsScreen.h"
 #include <iomanip>
@@ -42,7 +43,8 @@ class clsCurrencyExchangeMainScreen : protected clsScreen
 
     static void _ShowFindCurrencyScreen()
     {
-        cout << "\nFind Currency Screen Will Be Here.\n";
+        // cout << "\nFind Currency Screen Will Be Here.\n";
+        clsFindCurrencyScreen::ShowFindCurrencyScreen();
     }
 
     static void _ShowUpdateCurrencyRateScreen()
