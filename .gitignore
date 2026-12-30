@@ -3,7 +3,7 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 # Visual Studio 2022 / modern solution files if needed, or custom temp files
-*.slnx
+#*.slnx
 
 # Ignore stray temporary files named '0'
 /0
