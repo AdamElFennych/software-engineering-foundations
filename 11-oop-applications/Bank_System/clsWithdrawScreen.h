@@ -49,7 +49,7 @@ class clsWithdrawScreen : protected clsScreen
 
         double Amount = 0;
         cout << "\nPlease enter Withdraw amount? ";
-        Amount = clsInputValidate::ReadDblNumber();
+        Amount = clsInputValidate::ReadNumber<double>();
 
         cout << "\nAre you sure you want to perform this transaction? ";
         char Answer = 'n';

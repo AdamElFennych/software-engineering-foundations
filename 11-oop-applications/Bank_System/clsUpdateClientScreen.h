@@ -42,7 +42,7 @@ class clsUpdateClientScreen : protected clsScreen
         Client.PinCode = clsInputValidate::ReadString();
 
         cout << "\nEnter Account Balance: ";
-        Client.AccountBalance = clsInputValidate::ReadFloatNumber();
+        Client.AccountBalance = clsInputValidate::ReadNumber<float>();
     }
 
   public:
